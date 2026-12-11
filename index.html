@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b32">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Palak Fashion & Repairing Center</title>
+<style>
+:root{--green:#173b32;--mint:#e9f3ee;--gold:#d7a94b;--ink:#18231f;--muted:#68756f;--line:#dce5df;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f5;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(135deg,#173b32,#285b4b);color:white;padding:22px 17px 19px;border-radius:0 0 22px 22px}
+header .small{font-size:12px;opacity:.85;letter-spacing:.4px}h1{font-size:21px;margin:5px 0 0}header p{font-size:13px;margin:6px 0 0;opacity:.9}
+main{max-width:760px;margin:auto;padding:14px 13px 40px}.tabs{display:flex;gap:8px;margin:0 0 13px}
+.tab{flex:1;border:1px solid var(--line);background:white;color:var(--green);padding:11px 8px;border-radius:12px;font-weight:700}
+.tab.active{background:var(--green);color:white;border-color:var(--green)}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:13px;box-shadow:0 3px 12px #173b3208}
+h2{font-size:16px;margin:0 0 13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.full{grid-column:1/-1}
+label{display:block;font-size:12px;color:#53625b;font-weight:700;margin:0 0 5px}
+input,select,textarea{width:100%;border:1px solid #d5dfd9;border-radius:10px;padding:11px 10px;font:inherit;font-size:14px;background:#fff;color:var(--ink);min-width:0}
+textarea{min-height:72px;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+button,.btn{border:0;border-radius:11px;padding:11px 14px;font:inherit;font-size:13px;font-weight:750;cursor:pointer;text-decoration:none;text-align:center}
+.primary{background:var(--green);color:white;flex:1}.secondary{background:var(--mint);color:var(--green)}.gold{background:#fff3d7;color:#79540d}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:13px}
+.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:11px}.stat b{display:block;font-size:20px;color:var(--green)}.stat span{font-size:11px;color:var(--muted)}
+.item{border:1px solid var(--line);border-radius:13px;padding:12px;margin-top:9px;background:#fff}
+.itemtop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.token{font-weight:800;color:var(--green);font-size:14px}.muted{color:var(--muted);font-size:12px}.price{font-weight:800}
+.pill{display:inline-block;border-radius:20px;background:var(--mint);color:var(--green);padding:4px 8px;font-size:11px;margin:5px 4px 0 0}
+.empty{text-align:center;color:var(--muted);padding:22px 8px;font-size:13px}
+.hidden{display:none!important}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px}
+.danger{background:#fff0ee;color:#a33224}.search{margin-bottom:8px}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr}.card{padding:13px}.stat b{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="small">आपकी दुकान का डिजिटल रजिस्टर</div>
+ <h1>Palak Fashion & Repairing Center</h1>
+ <p>टोकन • ग्राहक रिकॉर्ड • कीमत • SMS और WhatsApp</p>
+</header>
+<main>
+ <div class="tabs">
+  <button class="tab active" id="newTab" onclick="showPage('new')">＋ नया टोकन</button>
+  <button class="tab" id="listTab" onclick="showPage('list')">रिकॉर्ड / टोकन</button>
+ </div>
+
+ <section id="newPage">
+  <div class="card">
+   <h2>नया ग्राहक और काम दर्ज करें</h2>
+   <form id="jobForm">
+    <div class="grid">
+     <div><label>टोकन नंबर</label><input id="token" readonly></div>
+     <div><label>जमा करने की तारीख</label><input id="date" type="date" required></div>
+     <div><label>ग्राहक का नाम *</label><input id="name" placeholder="ग्राहक का नाम" required></div>
+     <div><label>मोबाइल नंबर *</label><input id="phone" type="tel" inputmode="tel" placeholder="10 अंकों का नंबर" required></div>
+     <div><label>कपड़े / आइटम का प्रकार *</label>
+      <select id="kind" required>
+       <option value="">चुनें</option><option>शर्ट</option><option>पैंट</option><option>जींस</option><option>टी-शर्ट</option><option>लोअर</option><option>जैकेट</option><option>सूट</option><option>कुर्ती</option><option>ब्लाउज</option><option>बैग</option><option>स्कर्ट</option><option>ड्रेस</option><option>बच्चों के कपड़े</option><option>अन्य कपड़ा</option><option>एक्सेसरीज़</option>
+      </select>
+     </div>
+     <div><label>कपड़े का रंग</label><input id="color" placeholder="जैसे काला, नीला"></div>
+     <div><label>काम / एक्सेसरीज़</label>
+      <select id="work">
+       <option>सिलाई</option><option>अल्टरेशन</option><option>रिपेयरिंग</option><option>जिप लगाना / बदलना</option><option>बटन लगाना</option><option>हुक / इलास्टिक</option><option>फॉल / पिको</option><option>पैच / फटना ठीक करना</option><option>नाप के अनुसार फिटिंग</option><option>अन्य</option>
+      </select>
+     </div>
+     <div><label>कपड़ों की संख्या</label><input id="qty" type="number" min="1" value="1"></div>
+     <div class="full"><label>काम का विवरण</label><textarea id="details" placeholder="जैसे पैंट की लंबाई कम करनी है, जिप बदलनी है..."></textarea></div>
+     <div><label>कुल कीमत (₹)</label><input id="price" type="number" min="0" step="1" placeholder="0"></div>
+     <div><label>एडवांस (₹)</label><input id="advance" type="number" min="0" step="1" value="0"></div>
+     <div><label>डिलीवरी की तारीख</label><input id="delivery" type="date"></div>
+     <div><label>काम की स्थिति</label><select id="status"><option>काम बाकी</option><option>काम चल रहा है</option><option>तैयार</option><option>ग्राहक को दे दिया</option></select></div>
+    </div>
+    <div class="actions"><button class="primary" type="submit">टोकन सेव करें</button><button class="secondary" type="reset">फॉर्म साफ करें</button></div>
+    <div class="hint">रिकॉर्ड इसी मोबाइल के इस ब्राउज़र में सेव होगा। समय-समय पर रिकॉर्ड का बैकअप रखें।</div>
+   </form>
+  </div>
+ </section>
+
+ <section id="listPage" class="hidden">
+  <div class="statrow">
+   <div class="stat"><b id="totalCount">0</b><span>कुल टोकन</span></div>
+   <div class="stat"><b id="pendingCount">0</b><span>काम बाकी</span></div>
+   <div class="stat"><b id="dueTotal">₹0</b><span>बाकी रकम</span></div>
+  </div>
+  <div class="card">
+   <h2>ग्राहक रिकॉर्ड</h2>
+   <input class="search" id="search" placeholder="नाम, मोबाइल या टोकन से खोजें..." oninput="renderList()">
+   <div id="records"></div>
+   <div class="actions"><button class="secondary" onclick="exportCSV()">रिकॉर्ड डाउनलोड (CSV)</button><button class="danger" onclick="clearAll()">सभी रिकॉर्ड मिटाएँ</button></div>
+  </div>
+ </section>
+</main>
+<script>
+const KEY='palak_fashion_jobs_v1';
+let jobs=JSON.parse(localStorage.getItem(KEY)||'[]');
+const $=id=>document.getElementById(id);
+const money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN');
+function nextToken(){return String(Math.max(0,...jobs.map(j=>Number(j.token)||0))+1).padStart(3,'0')}
+function refreshToken(){$('token').value=nextToken()}
+function today(){let d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+$('date').value=today();refreshToken();
+function save(){localStorage.setItem(KEY,JSON.stringify(jobs))}
+function showPage(page){
+ $('newPage').classList.toggle('hidden',page!=='new');$('listPage').classList.toggle('hidden',page!=='list');
+ $('newTab').classList.toggle('active',page==='new');$('listTab').classList.toggle('active',page==='list');
+ if(page==='list')renderList();
+}
+$('jobForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ let phone=$('phone').value.replace(/\D/g,'');
+ if(phone.length<10){alert('कृपया सही मोबाइल नंबर डालें।');return}
+ let price=Number($('price').value)||0,advance=Number($('advance').value)||0;
+ if(advance>price){alert('एडवांस कुल कीमत से ज्यादा नहीं हो सकता।');return}
+ let j={token:$('token').value,date:$('date').value,name:$('name').value.trim(),phone,kind:$('kind').value,color:$('color').value.trim(),work:$('work').value,qty:$('qty').value||1,details:$('details').value.trim(),price,advance,delivery:$('delivery').value,status:$('status').value};
+ jobs.push(j);save();alert('टोकन '+j.token+' सेव हो गया।');$('jobForm').reset();$('date').value=today();$('advance').value=0;$('qty').value=1;refreshToken();
+ showPage('list');
+});
+function renderList(){
+ let q=$('search').value.toLowerCase().trim(), filtered=jobs.filter(j=>(j.name+' '+j.phone+' '+j.token+' '+j.kind).toLowerCase().includes(q));
+ $('totalCount').textContent=jobs.length;
+ $('pendingCount').textContent=jobs.filter(j=>j.status!=='ग्राहक को दे दिया'&&j.status!=='तैयार').length;
+ $('dueTotal').textContent=money(jobs.reduce((s,j)=>s+Math.max(0,j.price-j.advance),0));
+ $('records').innerHTML=filtered.length?filtered.slice().reverse().map(j=>`
+ <div class="item">
+  <div class="itemtop"><div><div class="token">टोकन #${esc(j.token)} · ${esc(j.name)}</div><div class="muted">${esc(j.phone)} · ${esc(j.date||'')}</div></div><div class="price">${money(j.price)}</div></div>
+  <div><span class="pill">${esc(j.kind)}</span><span class="pill">${esc(j.work)}</span><span class="pill">${esc(j.status)}</span></div>
+  <div class="muted" style="margin-top:7px">रंग: ${esc(j.color||'—')} · संख्या: ${esc(j.qty)} · एडवांस: ${money(j.advance)} · बाकी: ${money(Math.max(0,j.price-j.advance))}</div>
+  ${j.details?`<div class="muted" style="margin-top:5px">${esc(j.details)}</div>`:''}
+  <div class="actions">
+   <button class="secondary" onclick="sendMsg('${j.token}','whatsapp')">WhatsApp</button>
+   <button class="secondary" onclick="sendMsg('${j.token}','sms')">SMS</button>
+   <button class="gold" onclick="markReady('${j.token}')">तैयार करें</button>
+   <button class="danger" onclick="removeJob('${j.token}')">हटाएँ</button>
+  </div>
+ </div>`).join(''):'<div class="empty">अभी कोई रिकॉर्ड नहीं है। पहले नया टोकन जोड़ें।</div>';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function message(j){return `नमस्ते ${j.name} जी, Palak Fashion & Repairing Center में आपका टोकन #${j.token} दर्ज है। आइटम: ${j.kind}, काम: ${j.work}, रंग: ${j.color||'—'}, कीमत: ${money(j.price)}, एडवांस: ${money(j.advance)}, बाकी: ${money(Math.max(0,j.price-j.advance))}, स्थिति: ${j.status}${j.delivery?'। डिलीवरी: '+j.delivery:''}। धन्यवाद!`}
+function sendMsg(token,channel){let j=jobs.find(x=>x.token===token);if(!j)return;let msg=encodeURIComponent(message(j));let num=j.phone.replace(/\D/g,'');if(num.length===10)num='91'+num;
+ if(channel==='whatsapp')window.open('https://wa.me/'+num+'?text='+msg,'_blank');
+ else window.location.href='sms:'+j.phone+'?body='+msg;
+}
+function markReady(token){let j=jobs.find(x=>x.token===token);if(j){j.status='तैयार';save();renderList();}}
+function removeJob(token){if(confirm('यह टोकन हटाना चाहते हैं?')){jobs=jobs.filter(j=>j.token!==token);save();refreshToken();renderList()}}
+function clearAll(){if(confirm('सभी रिकॉर्ड हमेशा के लिए मिट जाएँगे। जारी रखें?')){jobs=[];save();refreshToken();renderList()}}
+function exportCSV(){
+ let cols=['token','date','name','phone','kind','color','work','qty','details','price','advance','delivery','status'];
+ let rows=[cols.join(','),...jobs.map(j=>cols.map(k=>'"'+String(j[k]??'').replace(/"/g,'""')+'"').join(','))];
+ let blob=new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8;'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='palak-fashion-records.csv';a.click();URL.revokeObjectURL(a.href);
+}
+</script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{})); }</script>
+</body></html>
