@@ -1,0 +1,17 @@
+<!-- PWA Manifest & Theme Settings -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#B8334A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Palak Fashion">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23B8334A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='220' fill='%23FFFFFF'%3EPF%3C/text%3E%3C/svg%3E">
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(() => console.log('Palak Fashion PWA Ready'))
+        .catch((err) => console.log('SW Error:', err));
+    });
+  }
+</script>
